@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacts — Joren Edward Addamo</title>
+  <meta name="description" content="Get in touch with Joren Edward Addamo.">
+  <meta property="og:title" content="Contacts — Joren Edward Addamo">
+  <meta property="og:description" content="Get in touch with Joren Edward Addamo.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&amp;family=EB+Garamond:wght@400;500&amp;family=Noto+Sans+Runic&amp;display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">JOREN EDWARD ADDAMO</a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="contacts.html" class="active">Contacts</a>
+      </nav>
+    </div>
+  </header>
+  <main class="bg-abyss page">
+    <section class="contacts">
+      <div>
+        <h1 class="page-title">Contacts</h1>
+        <p class="contacts-lead muted">Questions or thoughts on any of the ideas here? Send a message.</p>
+        <ul class="contact-list">
+          <li>Phone: xxxx-xxx-xxxx</li>
+          <li>Gmail: cthuljojo@gmail.com (placeholder)</li>
+        </ul>
+      </div>
+      <form class="contact-form" id="contact-form">
+        <label>Name<input required name="name"></label>
+        <label>Email<input required type="email" name="email"></label>
+        <label>Message<textarea required rows="5" name="message"></textarea></label>
+        <button type="submit">Send Message</button>
+      </form>
+      <div class="contact-thanks" id="contact-thanks" hidden>Thank you — your message has been received.</div>
+    </section>
+  </main>
+  <footer class="site-footer">&copy; Joren Edward Addamo</footer>
+  <script src="js/script.js"></script>
+</body>
+</html>
