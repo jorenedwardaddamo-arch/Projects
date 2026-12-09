@@ -187,3 +187,15 @@ button, input, textarea { font: inherit; color: inherit; }
 @media (min-width: 1024px) {
   .sub-cards.many { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
+
+/* Scenic page art and smooth looping project strip */
+:root { --scenery-top: oklch(0.12 0.025 195 / 35%); --scenery-bottom: oklch(0.12 0.025 195 / 82%); --scenery-projects: oklch(0.12 0.025 195 / 58%); }
+.scenic-page { background-size: cover; background-position: center; }
+.scenic-home { background-image: linear-gradient(180deg, var(--scenery-top), var(--scenery-bottom)), url('../images/home-starlit-ocean.jpg'); }
+.scenic-projects { background-image: linear-gradient(180deg, var(--scenery-projects), var(--scenery-bottom)), url('../images/projects-eldritch-archive.jpg'); }
+.carousel-cards { display: block; overflow: hidden; }
+.carousel-track { display: flex; align-items: stretch; gap: 1.5rem; transition: transform 650ms cubic-bezier(.22,.61,.36,1); }
+.carousel-track .project-card { flex: 0 0 100%; height: auto; min-width: 0; }
+.arrow:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+@media (min-width: 640px) { .carousel-track .project-card { flex-basis: calc((100% - 3rem) / 3); } }
+@media (prefers-reduced-motion: reduce) { .carousel-track, .project-card img { transition: none; } }

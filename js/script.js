@@ -118,20 +118,40 @@ function projectLink(p) {
 (function () {
   var holder = document.getElementById("carousel-cards");
   if (!holder) return;
-  var n = projects.length;
-  var start = 0;
-  function draw() {
-    holder.innerHTML = [0, 1, 2].map(function (i) {
-      var p = projects[(start + i) % n];
+  var track = document.createElement("div");
+  track.className = "carousel-track";
+  holder.appendChild(track);
+  track.innerHTML = [0, 1, 2].map(function () {
+    return projects.map(function (p) {
       return '<a class="project-card" href="' + projectLink(p) + '">' +
         "<h3>" + esc(p.name) + "</h3>" +
         '<div class="frame"><img src="' + p.image + '" alt="' + esc(p.name) + '" width="1200" height="900" loading="lazy"></div>' +
         "<p>" + esc(p.description) + "</p></a>";
     }).join("");
+  }).join("");
+  var index = projects.length;
+  var busy = false;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function position(animate) {
+    track.style.transition = animate && !reduced.matches ? "" : "none";
+    var step = track.firstElementChild.getBoundingClientRect().width + 24;
+    track.style.transform = "translateX(" + (-index * step) + "px)";
   }
-  document.getElementById("carousel-prev").addEventListener("click", function () { start = (start + 1) % n; draw(); });
-  document.getElementById("carousel-next").addEventListener("click", function () { start = (start - 1 + n) % n; draw(); });
-  draw();
+  function move(delta) {
+    if (busy) return;
+    busy = true;
+    index += delta;
+    position(true);
+    window.setTimeout(function () {
+      index = projects.length + ((index % projects.length) + projects.length) % projects.length;
+      position(false);
+      busy = false;
+    }, reduced.matches ? 0 : 670);
+  }
+  document.getElementById("carousel-prev").addEventListener("click", function () { move(1); });
+  document.getElementById("carousel-next").addEventListener("click", function () { move(-1); });
+  window.addEventListener("resize", function () { position(false); });
+  position(false);
 })();
 
 /* Projects: the chosen project is kept in the address (projects.html?c=<slug>). */
